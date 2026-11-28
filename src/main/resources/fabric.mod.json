@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "cosplaynames",
+	"version": "${version}",
+	"name": "Cosplay Names",
+	"description": "Rename your armor to a Minecraft nickname to wear that player's name and skin. Visual and local only.",
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.cosplaynames.CosplayNamesClient"
+		]
+	},
+	"mixins": [
+		"cosplaynames.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
