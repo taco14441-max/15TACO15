@@ -1,11 +1,28 @@
+// Maven Central sometimes answers build servers with "429 Too Many Requests",
+// so its files are downloaded from Google's mirror instead.
+// (Gradle requires pluginManagement to be the first block in this file.)
 pluginManagement {
 	repositories {
 		maven {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		maven {
+			name = 'CentralMirror'
+			url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+		}
 		mavenCentral()
 		gradlePluginPortal()
+	}
+}
+
+// Loom adds Maven Central to the project by itself, so point that at the mirror too.
+gradle.beforeProject { project ->
+	project.repositories.configureEach { repository ->
+		if (repository instanceof MavenArtifactRepository
+				&& repository.url.toString().startsWith('https://repo.maven.apache.org/maven2')) {
+			repository.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+		}
 	}
 }
 
